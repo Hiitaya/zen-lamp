@@ -588,6 +588,82 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Library Tab */
+    .lib-progress {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lib-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .lib-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .lib-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .lib-card.done {
+      border-color: var(--primary);
+      opacity: 0.85;
+    }
+    .lib-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--primary-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .lib-card.done .lib-check {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .lib-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .lib-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .lib-desc {
+      font-size: 12.2px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.55;
+    }
+
     @media (max-width: 768px) {
       .detail-aside { display: none; }
       .brand-sub { display: none; }
@@ -607,13 +683,14 @@
       </svg>
       <div>
         <div class="brand-title">ปทีปธรรม · เซน</div>
-        <div class="brand-sub">ผังสายธรรม ๓๗ องค์ &amp; คลังคำคมคัดสรร</div>
+        <div class="brand-sub">ผังสายธรรม ๓๗ องค์ · คำคม ๑๗๘ ข้อ · คลังหนังสือ ๑๙ เล่ม</div>
       </div>
     </div>
 
     <nav class="nav-tabs" aria-label="เลือกโหมดหลัก">
       <button id="tabLineage" class="nav-tab active">ผังสายธรรม</button>
       <button id="tabQuotes" class="nav-tab">คำคมเซน</button>
+      <button id="tabLibrary" class="nav-tab">คลังหนังสือ</button>
     </nav>
 
     <div class="top-actions">
@@ -693,6 +770,31 @@
       </div>
     </div>
   </section>
+
+  <!-- ==================== TAB 3: LIBRARY & READING CHECKLIST ==================== -->
+  <section id="paneLibrary" class="tab-pane">
+    <div class="subbar">
+      <div class="search-wrap">
+        <input id="bSearch" class="search-input" type="text" placeholder="ค้นหาเล่ม, ม้วน, ชื่ออาจารย์, คัมภีร์..." />
+        <button id="bClear" class="clear-btn">✕</button>
+      </div>
+      <div id="bFilters" class="pills"></div>
+    </div>
+
+    <div class="quotes-scroll">
+      <div class="quotes-inner">
+        <div class="lib-progress">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div style="font-size:13.5px; font-weight:700;">แผนการอ่านปทีปธรรม ครบชุด ๑๙ เล่ม (Deep-Dive &amp; Executive)</div>
+            <div id="libProgressText" style="font-size:12.5px; font-weight:700; color:var(--primary);"></div>
+          </div>
+          <div class="lib-bar-track"><div id="libProgressFill" class="lib-bar-fill" style="width:0%;"></div></div>
+          <div style="font-size:11.8px; color:var(--muted);">ติ๊กเครื่องหมายหน้าเล่มเมื่ออ่าน PDF A5 หรือฟัง EPUB (TTS) จบ — ระบบบันทึกความคืบหน้าไว้ในเครื่องอัตโนมัติ</div>
+        </div>
+        <div id="bList" class="q-list"></div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- Mobile Detail Sheet -->
@@ -723,7 +825,7 @@ const GROUPS = {
 };
 
 const NODES = [
-  { id:'bodhidharma', parent:null, gen:1, group:'patriarchs', th:'พระโพธิธรรม (ตั๊กม้อ)', zh:'菩提達磨', era:'องค์ที่ ๑ · สิ้นราว ค.ศ. ๕๓๖', scroll:'ม้วนที่ ๓', tag:'องค์ที่ ๑', summary:'ผู้นำธรรมสายชี้ตรงสู่จิตมนุษย์จากอินเดียสู่จีน สอนหลักสองทางเข้า สี่ข้อปฏิบัติ และนั่งหันหน้าเข้ากำแพง ๙ ปีที่วัดเส้าหลิน', quotes:['“ว่างเปล่าบริสุทธิ์ ไม่มีสิ่งใดเรียกว่าศักดิ์สิทธิ์”','“ไม่ยึดติดตัวอักษร ชี้ตรงสู่จิตมนุษย์ เห็นแจ้งธรรมชาติเดิมแล้วบรรลุพุทธะ”'] },
+  { id:'bodhidharma', parent:null, gen:1, group:'patriarchs', th:'พระโพธิธรรม (ตั๊กม้อ)', zh:'菩提達磨', era:'องค์ที่ ๑ · สิ้นราว ค.ศ. ๕๓๖', scroll:'ม้วนที่ ๓, ๓๐', hasGuide:true, guideName:'ม้วน 03a', tag:'องค์ที่ ๑', summary:'ผู้นำธรรมสายชี้ตรงสู่จิตมนุษย์จากอินเดียสู่จีน สอนหลักสองทางเข้า สี่ข้อปฏิบัติ และนั่งหันหน้าเข้ากำแพง ๙ ปีที่วัดเส้าหลิน', quotes:['“ว่างเปล่าบริสุทธิ์ ไม่มีสิ่งใดเรียกว่าศักดิ์สิทธิ์”','“ไม่ยึดติดตัวอักษร ชี้ตรงสู่จิตมนุษย์ เห็นแจ้งธรรมชาติเดิมแล้วบรรลุพุทธะ”'] },
   { id:'huike', parent:'bodhidharma', gen:2, group:'patriarchs', th:'พระฮุ่ยเข่อ', zh:'慧可', era:'องค์ที่ ๒ · ค.ศ. ๔๘๗–๕๙๓', scroll:'ม้วนที่ ๓', tag:'องค์ที่ ๒', summary:'ยืนกลางหิมะและตัดแขนซ้ายขอธรรมจากพระโพธิธรรม รับมอบบาตร จีวร และลังกาวตารสูตร', quotes:['“ข้าพเจ้าหาจิตไม่พบเลยเจ้าข้า” — ตั๊กม้อตอบ: “เราทำให้จิตของเธอสงบเสร็จเรียบร้อยแล้ว”'] },
   { id:'sengcan', parent:'huike', gen:3, group:'patriarchs', th:'พระเซิงชาน', zh:'僧璨', era:'องค์ที่ ๓ · สิ้น ค.ศ. ๖๐๖', scroll:'ม้วนที่ ๓', hasGuide:true, guideName:'ม้วน 03', tag:'องค์ที่ ๓', summary:'ผู้รจนาโศลกอมตะ “ซิ่นซินหมิง” (ศรัทธาจิตจารึก) วางรากฐานการปล่อยวางความเลือกเฟ้นรัก-ชัง', quotes:['“มรรคสูงสุดนั้นไม่ยากเลย เพียงแต่รังเกียจการเลือกเฟ้นรักและชัง ขอเพียงไม่เกลียดไม่หลงรัก ก็กระจ่างแจ้งทันที”','“ใครเป็นคนผูกมัดเธอไว้เล่า? เมื่อไม่มีใครผูกมัด จะแสวงหาความหลุดพ้นทำไม”'] },
   { id:'daoxin', parent:'sengcan', gen:4, group:'patriarchs', th:'พระเต้าซิ่น', zh:'道信', era:'องค์ที่ ๔ · ค.ศ. ๕๘๐–๖๕๑', scroll:'ม้วนที่ ๓–๔', hasGuide:true, guideName:'ม้วน 04', tag:'องค์ที่ ๔', summary:'ผู้ตั้งวัดชุมชนสงฆ์ถาวรบนเขาซวงเฟิง ผสานการทำงานกับการภาวนา เป็นอาจารย์ของพระหงเหริ่นและพระฝ่าหรง', quotes:['“ปล่อยจิตให้เป็นอิสระเสรีตามธรรมชาติ อย่าทำความเพ่งดู และอย่าฝืนทำจิตให้ใสสงบ”'] },
@@ -812,18 +914,22 @@ themeBtn.onclick = () => applyTheme(!document.documentElement.classList.contains
 // Main Tabs
 const tabLineage = document.getElementById('tabLineage');
 const tabQuotes = document.getElementById('tabQuotes');
+const tabLibrary = document.getElementById('tabLibrary');
 const paneLineage = document.getElementById('paneLineage');
 const paneQuotes = document.getElementById('paneQuotes');
+const paneLibrary = document.getElementById('paneLibrary');
 
 function switchMainTab(tab) {
-  const isL = tab === 'lineage';
-  tabLineage.classList.toggle('active', isL);
-  tabQuotes.classList.toggle('active', !isL);
-  paneLineage.classList.toggle('active', isL);
-  paneQuotes.classList.toggle('active', !isL);
+  tabLineage.classList.toggle('active', tab === 'lineage');
+  tabQuotes.classList.toggle('active', tab === 'quotes');
+  tabLibrary.classList.toggle('active', tab === 'library');
+  paneLineage.classList.toggle('active', tab === 'lineage');
+  paneQuotes.classList.toggle('active', tab === 'quotes');
+  paneLibrary.classList.toggle('active', tab === 'library');
 }
 tabLineage.onclick = () => switchMainTab('lineage');
 tabQuotes.onclick = () => switchMainTab('quotes');
+tabLibrary.onclick = () => switchMainTab('library');
 
 // =============================================================================
 // TAB 1: LINEAGE ENGINE
@@ -1197,10 +1303,119 @@ const qClear = document.getElementById('qClear');
 qSearch.oninput = (e) => { qState.search = e.target.value; qClear.style.display = qState.search ? 'block' : 'none'; renderQuotes(); };
 qClear.onclick = () => { qState.search = ''; qSearch.value = ''; qClear.style.display = 'none'; renderQuotes(); };
 
+// =============================================================================
+// TAB 3: LIBRARY & READING CHECKLIST (19 VOLUMES)
+// =============================================================================
+const BOOKS = [
+  { id:'b03a', scroll:'ม้วน 03a', cat:'patriarch', pages:'13 หน้า', nodeId:'bodhidharma', title:'พระมหาโพธิธรรม (ท่านตั๊กม้อ)', desc:'“เวิ้งว้างไร้ความศักดิ์สิทธิ์” · “เอาจิตมาเดี๋ยวทำให้สงบ” · จริยาสี่ในม้วน ๓๐ และเปรียบเทียบฉบับ Red Pine' },
+  { id:'b03',  scroll:'ม้วน 03',  cat:'patriarch', pages:'27 หน้า', nodeId:'sengcan',     title:'พระสังฆปรินายกองค์ที่ ๓ พระเซิงชาน', desc:'ถอดรหัส “ซิ่นซินหมิง” (ศรัทธาจิตจารึก) ครบทุกบท — “เพียงแต่อย่าเลือกรักเลือกชัง”' },
+  { id:'b04',  scroll:'ม้วน 04',  cat:'patriarch', pages:'28 หน้า', nodeId:'farong',      title:'พระอาจารย์ฝ่าหรง & สำนักเขาหนิวโถว (วัวเถื่อน)', desc:'นกเลิกคาบดอกไม้มาถวาย · “ซินหมิง” (Song of Mind) เทียบ “ซิ่นซินหมิง” และวิถีไร้จิต' },
+  { id:'b05',  scroll:'ม้วน 05',  cat:'patriarch', pages:'21 หน้า', nodeId:'huineng',     title:'พระสังฆปรินายกองค์ที่ ๖ พระฮุ่ยเหนิง (เว่ยหล่าง)', desc:'โศลกไร้ต้นโพธิ์–ไร้กระจกเงา · ไม่ใช่ลมไหวไม่ใช่ธงไหว · วิถีฉับพลันและปัญญาในชีวิตจริง' },
+  { id:'b06a', scroll:'ม้วน 06a', cat:'houses',    pages:'16 หน้า', nodeId:'mazu',        title:'พระหม่าจู่ เต้าอี๋ (เจ้าสำนักหงโจว)', desc:'ขัดอิฐทำกระจก · “จิตนี้คือพุทธะ” สู่ “ไม่ใช่จิต ไม่ใช่พุทธะ” และยุคทองของเซนฉับพลัน' },
+  { id:'b06b', scroll:'ม้วน 06b', cat:'houses',    pages:'16 หน้า', nodeId:'baizhang',    title:'พระไป่จั้ง หวยไห่ (ผู้บัญญัติวินัยเซน)', desc:'“วันใดไม่ทำงาน วันนั้นไม่กิน” · ปริศนาเป็ดป่าและสุนัขจิ้งจอก ๕๐๐ ชาติ (ไม่มืดบอดต่อกฎแห่งกรรม)' },
+  { id:'b06c', scroll:'ม้วน 06c', cat:'houses',    pages:'17 หน้า', nodeId:'dazhu',       title:'พระต้าจู ฮุ่ยไห่ (ผู้รจนาตุ้นอู้รู่เต้าเย่าเหมิน)', desc:'ขุมทรัพย์ในตระกูลตนบริบูรณ์ · “หิวก็กิน ง่วงก็นอน” และเคล็ดวิปัสสนาฉับพลัน' },
+  { id:'b08a', scroll:'ม้วน 08a', cat:'houses',    pages:'13 หน้า', nodeId:'nanquan',     title:'พระหนานเฉวียน ผู่หย่วน', desc:'“จิตปกติคือมรรค” · ปริศนาฟันแมว · กระบือบ้านข้างล่าง และความงดงามของความธรรมดา' },
+  { id:'b08b', scroll:'ม้วน 08b', cat:'houses',    pages:'15 หน้า', nodeId:'pang',        title:'อุบาสกผางอวิ๋น (วิมลเกียรติแห่งเมืองจีน)', desc:'ทิ้งทรัพย์ลงแม่น้ำ · “ตักน้ำ แบกฟืน ล้วนคือปาฏิหาริย์” · ครอบครัวตื่นรู้ในเพศฆราวาส' },
+  { id:'b09',  scroll:'ม้วน 09',  cat:'houses',    pages:'16 หน้า', nodeId:'huangbo',     title:'พระหวงโป ซีอวิ้น (คำสอนฮวงโป)', desc:'“หนึ่งจิตคือพุทธะ” · วิถีตัดความคิดปรุงแต่ง และหัวใจบรรพที่ ๑๘ อันลือลั่น' },
+  { id:'b10',  scroll:'ม้วน 10',  cat:'houses',    pages:'12 หน้า', nodeId:'zhaozhou',    title:'พระจ้าวโจว ฉงเสิ่น (จ้าวโจวปากอมตะ)', desc:'“อู๋ (ไม่มี!)” · “เชิญดื่มชา” · “กินข้าวเสร็จแล้วไปล้างชามเสีย” · ต้นสนหน้าลานวัด' },
+  { id:'b12',  scroll:'ม้วน 12',  cat:'houses',    pages:'13 หน้า', nodeId:'linji',       title:'พระหลินจี้ อี้เสวียน (สำนักหลินจี้)', desc:'“มนุษย์แท้ไร้ตำแหน่ง” · เสียงตะโกนเหอ! · ๔ บทคัดกรอง และความเป็นไทในทุกสถานการณ์' },
+  { id:'b14',  scroll:'ม้วน 14',  cat:'houses',    pages:'14 หน้า', nodeId:'shitou',      title:'พระสือโถว ซีเชียน (คู่บารมีหม่าจู่)', desc:'ถอดรหัส “ชานถงชี่” (แสงสว่างกับความมืด) และ “เพลงกระท่อมมุงหญ้า”' },
+  { id:'b15',  scroll:'ม้วน 15',  cat:'houses',    pages:'11 หน้า', nodeId:'dongshan',    title:'พระต้งซาน เหลียงเจี้ย (สำนักเฉาต้ง)', desc:'เงาในลำธาร (“เขาก็คือฉัน แต่ฉันไม่ใช่เขา”) · โศลกเป่าจิ้งซานเม่ย และฐานะทั้งห้า' },
+  { id:'b19',  scroll:'ม้วน 19',  cat:'houses',    pages:'10 หน้า', nodeId:'yunmen',      title:'พระอวิ๋นเหมิน เวนเยี่ยน (สำนักอวิ๋นเหมิน)', desc:'“ทุกวันล้วนเป็นวันดี” · เซนคำเดียวตัดขาดความคิด และอุบายสามประโยคแห่งอวิ๋นเหมิน' },
+  { id:'b27',  scroll:'ม้วน 27',  cat:'special',   pages:'11 หน้า', nodeId:null,          title:'พระอริยบุคคลประตูฌาน (ม้วน ๒๗)', desc:'มหาสัตว์ฟู่ (“สะพานไหลแต่น้ำไม่ไหล”) · หานซาน–สือเต๋อ–เฟิงกาน · พระปู้ไต้ (วางย่าม–ยกย่าม)' },
+  { id:'b28',  scroll:'ม้วน 28',  cat:'special',   pages:'17 หน้า', nodeId:'nanyang',     title:'คำสอนพิสดาร ๑๒ บูรพาจารย์ (ม้วน ๒๘)', desc:'หนานหยาง ฮุ่ยจง · เสินฮุ่ย · เย่าซาน · อู๋เย่ · เสวียนซา · หลัวฮั่น (“ไม่ใช่ไข้จับสั่นวันเว้นวัน”) · ฝ่าเหยี่ยน' },
+  { id:'b29',  scroll:'ม้วน 29',  cat:'special',   pages:'15 หน้า', nodeId:null,          title:'โศลกธรรมและบทกวีเซน (ม้วน ๒๙)', desc:'โศลกสิบสองยาม (เป่าจื้อ) · ต้นไม้หน้าวัด (หลงหยา) · โศลก ๘ ขั้นสายหนิวโถว (ไป๋จวีอี้) · ถงอันฉา' },
+  { id:'b30',  scroll:'ม้วน 30',  cat:'special',   pages:'16 หน้า', nodeId:'yongjia',     title:'คำจารึกและบทเพลงธรรมอมตะ (ม้วน ๓๐)', desc:'จริยาสี่ท่านตั๊กม้อ · จารึกการสงบจิต · เจิ้งเต้าเกอ (พระหย่งเจีย) · พระหล่านจ้าน (“ต้นหญ้าเขียวขจีเอง”)' },
+];
+
+const readSet = new Set(JSON.parse(localStorage.getItem('zen_books_read') || '[]'));
+function saveRead() { localStorage.setItem('zen_books_read', JSON.stringify([...readSet])); }
+
+const bState = { filter: 'all', search: '' };
+const B_FILTERS = [
+  { id:'all',       label:'ทั้งหมด (19)' },
+  { id:'unread',    label:'ยังไม่อ่าน' },
+  { id:'done',      label:'อ่านแล้ว ✓' },
+  { id:'patriarch', label:'สังฆปรินายก & หนิวโถว' },
+  { id:'houses',    label:'๕ สำนักหลัก & ฆราวาส' },
+  { id:'special',   label:'ม้วนพิเศษ ๒๗–๓๐' },
+];
+
+function renderLibFilters() {
+  const el = document.getElementById('bFilters');
+  el.innerHTML = '';
+  B_FILTERS.forEach(f => {
+    const btn = document.createElement('button');
+    btn.className = 'pill' + (bState.filter === f.id ? ' active' : '');
+    btn.textContent = f.id === 'done' ? `อ่านแล้ว (${readSet.size})` : f.label;
+    btn.onclick = () => { bState.filter = f.id; renderLibrary(); };
+    el.appendChild(btn);
+  });
+}
+
+function renderLibrary() {
+  renderLibFilters();
+  const pct = Math.round((readSet.size / BOOKS.length) * 100);
+  document.getElementById('libProgressText').textContent = `อ่านแล้ว ${readSet.size} / ${BOOKS.length} เล่ม (${pct}%)`;
+  document.getElementById('libProgressFill').style.width = `${pct}%`;
+
+  const kw = bState.search.trim().toLowerCase();
+  const items = BOOKS.filter(b => {
+    if (bState.filter === 'done' && !readSet.has(b.id)) return false;
+    if (bState.filter === 'unread' && readSet.has(b.id)) return false;
+    if (['patriarch','houses','special'].includes(bState.filter) && b.cat !== bState.filter) return false;
+    if (kw && !`${b.scroll} ${b.title} ${b.desc}`.toLowerCase().includes(kw)) return false;
+    return true;
+  });
+
+  const list = document.getElementById('bList');
+  list.innerHTML = '';
+  if (!items.length) {
+    list.innerHTML = '<div style="text-align:center; padding:36px; color:var(--muted);">ไม่พบเล่มที่ตรงเงื่อนไข</div>';
+    return;
+  }
+  items.forEach(b => {
+    const isDone = readSet.has(b.id);
+    const card = document.createElement('div');
+    card.className = 'lib-card' + (isDone ? ' done' : '');
+    card.innerHTML = `
+      <button class="lib-check" title="ติ๊กเมื่ออ่านหรือฟังจบ">${isDone ? '✓' : ''}</button>
+      <div style="flex:1; min-width:0;">
+        <div class="lib-meta">
+          <span class="detail-tag" style="background:var(--badge-bg); color:var(--primary);">${b.scroll}</span>
+          <span class="detail-tag" style="border:1px solid var(--border); color:var(--muted);">Deep-Dive ${b.pages} + Exec Summary</span>
+          ${b.nodeId ? `<button class="q-mini-btn" style="margin-left:auto;">ดูในผังสายธรรม →</button>` : ''}
+        </div>
+        <div class="lib-title">${b.title}</div>
+        <div class="lib-desc">${b.desc}</div>
+      </div>
+    `;
+    card.querySelector('.lib-check').onclick = () => {
+      if (readSet.has(b.id)) readSet.delete(b.id); else readSet.add(b.id);
+      saveRead();
+      renderLibrary();
+    };
+    const jumpBtn = card.querySelector('.q-mini-btn');
+    if (jumpBtn && b.nodeId) {
+      jumpBtn.onclick = () => {
+        switchMainTab('lineage');
+        selectNode(b.nodeId, true);
+      };
+    }
+    list.appendChild(card);
+  });
+}
+
+const bSearch = document.getElementById('bSearch');
+const bClear = document.getElementById('bClear');
+bSearch.oninput = (e) => { bState.search = e.target.value; bClear.style.display = bState.search ? 'block' : 'none'; renderLibrary(); };
+bClear.onclick = () => { bState.search = ''; bSearch.value = ''; bClear.style.display = 'none'; renderLibrary(); };
+
 // Initial Render
 selectNode('bodhidharma', false);
 renderHero();
 renderQuotes();
+renderLibrary();
 
 // Register Service Worker for Offline PWA
 if ('serviceWorker' in navigator) {

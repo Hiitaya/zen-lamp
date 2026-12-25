@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lamp-zen-pwa-v1';
+const CACHE_NAME = 'lamp-zen-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
